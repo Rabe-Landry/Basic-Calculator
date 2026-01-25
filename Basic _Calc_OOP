@@ -1,0 +1,86 @@
+# WEEK 1 PROJECT
+# This is a basic calculator coded version Oriented Object Programming
+# Features:
+# Add, Subtract, Multiply and Divide two numbers(Integer)
+import sys
+
+
+# Define class with two args that are user's entries
+class basicCalc:
+    def __init__(self, numb_1, numb_2):
+        self.numb_1 = numb_1
+        self.numb_2 = numb_2
+
+        # Different methods of class basicCalc
+
+    # Addition
+    def add(self):
+        print(f"{self.numb_1} + {self.numb_2} = {self.numb_1 + self.numb_2}")
+
+    # Division
+    def div(self):
+        # Handle ZeroDivisionError
+        try:
+            print(f"{self.numb_1}/{self.numb_2} = {self.numb_1 / self.numb_2:.2g}")
+        except ZeroDivisionError:
+            print("Error Division by Zero !")
+
+    # Multiplication
+    def prod(self):
+        print(f"{self.numb_1} * {self.numb_2} = {self.numb_1 * self.numb_2}")
+
+    # Subtract
+    def sub(self):
+        print(f"{self.numb_1} - {self.numb_2} = {self.numb_1 - self.numb_2}")
+
+
+# Menu
+print(" Menu Operations ".center(30, "*"))
+print("A : Addition")
+print("D : Division")
+print("M : Multiplication")
+print("S : Subtract")
+
+# Ask user to select an operation
+opList = ["A", "D", "M", "S"]  # list containing the different ops offered to the user
+
+
+# Verify if user entry match with one of our option
+def entryValidation():
+    print("")
+    user_entry = input("Select an operation or '0' to stop: ").upper()
+    if user_entry in opList:
+        print("Enter your two numbers")
+        entry1 = int(input(": "))
+        entry2 = int(input(": "))
+        executeUserEntry(user_entry, entry1, entry2)
+
+    elif user_entry == '0':
+        print("Thank you and good bye!")
+        sys.exit()  # This stop the entire script
+
+    elif user_entry not in opList:
+        print("Please select one operation among the Menu")
+        print("")
+        entryValidation()
+
+
+def executeUserEntry(user_entry, entry1, entry2):
+    bcalc1 = basicCalc(numb_1=entry1, numb_2=entry2)
+    match user_entry:
+        case "A":
+            bcalc1.add()
+            entryValidation()
+        case "D":
+            bcalc1.div()
+            entryValidation()
+
+        case "M":
+            bcalc1.prod()
+            entryValidation()
+        case "S":
+            bcalc1.sub()
+            entryValidation()
+
+
+entryValidation()
